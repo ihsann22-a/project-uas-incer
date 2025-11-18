@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Detection System - MediaPipe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">✨</div>
+                <div>
+                    <h1>Face Detection System</h1>
+                    <p>Powered by MediaPipe & FastAPI</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="upload">
+                <span>📤</span> Upload Image
+            </button>
+            <button class="tab-btn" data-tab="webcam">
+                <span>📷</span> Webcam
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- Left Panel -->
+            <div class="panel">
+                <!-- Upload Tab -->
+                <div class="tab-content active" id="upload-tab">
+                    <div class="panel-header">
+                        <div class="icon-box">🖼️</div>
+                        <h2>Input Image</h2>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <div class="upload-icon">📤</div>
+                            <p class="upload-text">Click to upload image</p>
+                            <p class="upload-subtext">PNG, JPG up to 10MB</p>
+                        </div>
+                        <img id="previewImage" class="preview-image" style="display: none;">
+                    </div>
+
+                    <button class="btn-primary" id="detectBtn" style="display: none;">
+                        <span class="btn-icon">⚡</span>
+                        <span>Detect Faces</span>
+                    </button>
+                </div>
+
+                <!-- Webcam Tab -->
+                <div class="tab-content" id="webcam-tab">
+                    <div class="panel-header">
+                        <div class="icon-box">📷</div>
+                        <h2>Webcam Capture</h2>
+                    </div>
+                    
+                    <div class="video-container">
+                        <video id="webcam" autoplay playsinline></video>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+
+                    <button class="btn-primary" id="captureBtn">
+                        <span class="btn-icon">📸</span>
+                        <span>Capture Photo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="panel">
+                <div class="panel-header">
+                    <div class="icon-box success">👁️</div>
+                    <h2>Detection Results</h2>
+                </div>
+
+                <div class="results-container" id="resultsContainer">
+                    <div class="empty-state">
+                        <div class="empty-icon">👁️</div>
+                        <p class="empty-text">No results yet</p>
+                        <p class="empty-subtext">Upload and process an image to see results</p>
+                    </div>
+                </div>
+
+                <div class="results-content" id="resultsContent" style="display: none;">
+                    <div class="result-image-container">
+                        <img id="resultImage" class="result-image">
+                        <div class="result-badge">✓ Detected</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card cyan">
+                            <p class="stat-label">Faces Detected</p>
+                            <p class="stat-value" id="facesCount">0</p>
+                        </div>
+                        <div class="stat-card blue">
+                            <p class="stat-label">Confidence</p>
+                            <p class="stat-value" id="confidence">0%</p>
+                        </div>
+                        <div class="stat-card purple">
+                            <p class="stat-label">Process Time</p>
+                            <p class="stat-value" id="processTime">0s</p>
+                        </div>
+                        <div class="stat-card pink">
+                            <p class="stat-label">Landmarks</p>
+                            <p class="stat-value" id="landmarks">0</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-success" id="downloadBtn">
+                        <span class="btn-icon">⬇️</span>
+                        <span>Download Result</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Stats -->
+        <div class="footer-stats">
+            <div class="stat-box">
+                <p class="footer-stat-value">468</p>
+                <p class="footer-stat-label">Face Landmarks</p>
+            </div>
+            <div class="stat-box">
+                <p class="footer-stat-value">95%</p>
+                <p class="footer-stat-label">Accuracy Rate</p>
+            </div>
+            <div class="stat-box">
+                <p class="footer-stat-value">&lt; 0.5s</p>
+                <p class="footer-stat-label">Processing Speed</p>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Processing image...</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
